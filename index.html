@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Profesional - Nevland Pedah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #1a8cae;
+            --accent: #1a8cae;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .profile-header {
+            background: var(--gradient);
+            padding: 50px 30px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        
+        .profile-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.08);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .profile-name {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+        
+        .profile-title {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 400;
+            position: relative;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 25px;
+            position: relative;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-links a:hover::before {
+            left: 0;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+        
+        .sidebar {
+            background: var(--light);
+            padding: 40px 30px;
+            border-right: 1px solid #eee;
+        }
+        
+        .main-content {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+        
+        .section:hover .section-title::after {
+            width: 120px;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .info-item {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.2s ease;
+            padding: 8px 0;
+        }
+        
+        .info-item:hover {
+            transform: translateX(8px);
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+            min-width: 120px;
+            font-size: 0.95rem;
+        }
+        
+        .skill-item {
+            margin-bottom: 25px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .skill-percentage {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .skill-bar {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        
+        .skill-item:hover .skill-bar::after {
+            transform: translateX(100%);
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+        }
+        
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .experience-item:hover, .education-item:hover, .project-item:hover {
+            transform: translateX(8px);
+        }
+        
+        .experience-item:last-child, .education-item:last-child, .project-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+        
+        .item-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        
+        .item-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            background: #f0f5ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        
+        .item-subtitle {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .item-description {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .stat-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        
+        .tag {
+            background: #eef5ff;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(67, 97, 238, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: var(--gray);
+            font-size: 0.95rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gradient);
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, transparent 0%, transparent 50%, rgba(76, 201, 240, 0.2) 50%);
+            background-size: 220% 100%;
+            background-position: 100% 0;
+            transition: background-position 0.5s ease;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        
+        .highlight:hover {
+            background-position: 0 0;
+        }
+        
+        @media (max-width: 992px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: 40px 20px 30px;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .profile-title {
+                font-size: 1.1rem;
+            }
+            
+            .sidebar, .main-content {
+                padding: 30px 20px;
+            }
+            
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-date {
+                margin-top: 8px;
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-img {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .social-links a {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 80px; height: 80px; top: 10%; left: 5%;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 70%; left: 10%;"></div>
+        <div class="floating-element" style="width: 100px; height: 100px; top: 20%; right: 5%;"></div>
+        <div class="floating-element" style="width: 40px; height: 40px; top: 80%; right: 15%;"></div>
+    </div>
+    
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="badge">SMKN 3 MANADO - PPLG 1</div>
+                <div class="profile-img-container">
+                    <img src="WhatsApp Image 2025-10-23 at 11.12.34_7f12ec89.jpg" alt="Foto Profil Nevland Pedah" class="profile-img">
+                </div>
+                <h1 class="profile-name">Nevland Pedah</h1>
+                <p class="profile-title">Web Developer & Multimedia Designer</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/nvl4nn/?igsh=MXVoNGJ6MWo0dHR1Zw%3D%3D" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="profile-content">
+                <div class="sidebar">
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-user"></i> Tentang Saya</h2>
+                        <p>Saya adalah siswa <span class="highlight">SMKN 3 Manado</span>, kelas <span class="highlight">XI PPLG 1</span> dengan minat mendalam dalam pengembangan web dan desain multimedia. Hobi saya mencakup <span class="highlight">pemrograman</span>, bermain game, dan saya memiliki keahlian dalam mengedit menggunakan <span class="highlight">After Effects</span>, <span class="highlight">Premiere Pro</span>, dan <span class="highlight">Photoshop</span>. Saat ini saya berusia 16 tahun dan terus mengembangkan keterampilan saya di bidang teknologi.</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-address-card"></i> Informasi Kontak</h2>
+                        <div class="info-item">
+                            <div class="info-label"><i class="fas fa-envelope"></i> Email</div>
+                            <div>Nevlan451@gmail.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="fas fa-phone"></i> Telepon</div>
+                            <div>+62 812 3456 7890</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="fas fa-map-marker-alt"></i> Lokasi</div>
+                            <div>Manado, Sulawesi Utara</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label"><i class="fas fa-globe"></i> Website</div>
+                            <div>Coming Soon</div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-language"></i> Bahasa</h2>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">Indonesia</div>
+                                <div class="skill-percentage">100%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">Inggris</div>
+                                <div class="skill-percentage">45%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-tools"></i> Tools & Software</h2>
+                        <div class="tags">
+                            <div class="tag">After Effects</div>
+                            <div class="tag">Premiere Pro</div>
+                            <div class="tag">Photoshop</div>
+                            <div class="tag">VS Code</div>
+                            <div class="tag">Blender</div>
+                            <div class="tag">Figma</div>
+                            <div class="tag">Git</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-briefcase"></i> Pengalaman & Proyek</h2>
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div class="item-title">Pengembangan Website Sekolah</div>
+                                <div class="item-date">2024 - Sekarang</div>
+                            </div>
+                            <p class="item-description">Mengembangkan dan memelihara website dengan fokus pada implementasi desain UI/UX yang responsif dan optimalisasi performa. Belajar dan menerapkan berbagai teknologi web modern di bawah bimbingan guru.</p>
+                            <div class="tags">
+                                <div class="tag">HTML/CSS</div>
+                                <div class="tag">JavaScript</div>
+                                <div class="tag">PHP</div>
+                                <div class="tag">UI/UX Design</div>
+                            </div>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div class="item-title">Editing Video & Multimedia</div>
+                                <div class="item-date">2024 - Sekarang</div>
+                            </div>
+                            <p class="item-description">Membuat konten video kreatif dan efek visual menggunakan Adobe After Effects dan Premiere Pro. Mengembangkan keterampilan dalam motion graphics dan video editing untuk berbagai proyek pribadi dan sekolah.</p>
+                            <div class="tags">
+                                <div class="tag">After Effects</div>
+                                <div class="tag">Premiere Pro</div>
+                                <div class="tag">Motion Graphics</div>
+                                <div class="tag">Video Editing</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-code"></i> Keahlian Teknis</h2>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">HTML/CSS</div>
+                                <div class="skill-percentage">75%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">Java & C++</div>
+                                <div class="skill-percentage">50%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">PHP</div>
+                                <div class="skill-percentage">88%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">UI/UX Design</div>
+                                <div class="skill-percentage">70%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">Database Management</div>
+                                <div class="skill-percentage">80%</div>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+                        <div class="education-item">
+                            <div class="item-header">
+                                <div class="item-title">Rekayasa Perangkat Lunak</div>
+                                <div class="item-date">2024 - 2025</div>
+                            </div>
+                            <div class="item-subtitle">SMK NEGERI 3 MANADO</div>
+                            <p class="item-description">Fokus pada pengembangan perangkat lunak, pemrograman web, dan desain antarmuka pengguna. Memperoleh pengetahuan mendalam tentang algoritma, struktur data, dan praktik terbaik dalam pengembangan software.</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Nevland Pedah. All rights reserved. | Dibuat dengan <i class="fas fa-heart" style="color: #e25555;"></i> dan dedikasi tinggi</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi untuk progress bar
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+            
+            // Animasi untuk statistik
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
+                }, 30);
+            });
+            
+            // Efek highlight pada teks
+            const highlights = document.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                highlight.addEventListener('mouseenter', function() {
+                    this.style.backgroundPosition = '0 0';
+                });
+                
+                highlight.addEventListener('mouseleave', function() {
+                    this.style.backgroundPosition = '100% 0';
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
